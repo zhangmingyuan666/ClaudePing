@@ -70,18 +70,33 @@ This automatically:
 - ✅ Registers Claude Code Stop hook and Notification hook (all events)
 - ✅ Backs up your existing settings
 
-### 2. Restart Claude Sessions
+### 2. First-Time Setup (Important!)
+
+After installation, it's recommended to **manually run the test command once** to trigger the system notification permission prompt:
+
+```bash
+echo '{"hook_event_name":"Stop","last_assistant_message":"Your test message here"}' | ~/.claude/hooks/notify-claude.sh
+```
+
+Then **grant notification permissions** for ClaudePing:
+
+- **macOS**: A permission dialog may appear — click **Allow**. If not, go to **System Settings → Notifications**, find `terminal-notifier` (or `Terminal` / `Script Editor`), and enable **Allow Notifications**.
+- **Linux**: Notifications typically work out of the box. If not, ensure `libnotify` is installed and your desktop environment supports notifications.
+
+> **Why?** macOS requires explicit user consent before an app can send notifications. Running the command above ensures the system prompts you for permission, so you won't miss any notifications during real usage.
+
+### 3. Restart Claude Sessions
 
 Restart any running Claude Code sessions for the hook to take effect.
 
-### 3. Test It
+### 4. Test It
 
 ```bash
 # Test the notification system
 echo '{"hook_event_name":"Stop","last_assistant_message":"Installation successful! Your notifications are working."}' | ~/.claude/hooks/notify-claude.sh
 ```
 
-### 4. Use It
+### 5. Use It
 
 Now when you use Claude Code:
 1. Ask Claude a question
