@@ -209,12 +209,23 @@ echo "  Edit $CLAUDE_SETTINGS and remove the hooks entries"
 echo "  Delete $HOOK_FILE"
 echo ""
 
-# ── Test notification (optional) ───────────────────────────────────────────────
-if [[ "${1:-}" == "--test" ]]; then
-    info "Testing Stop hook notification..."
-    echo '{"hook_event_name":"Stop","last_assistant_message":"Installation successful! Your notification system is working."}' | "$HOOK_FILE" || true
+# ── Test notification & trigger permission prompt ─────────────────────────────
+info "Sending a test notification to trigger system permission prompt..."
+echo '{"hook_event_name":"Stop","last_assistant_message":"ClaudePing installed successfully! Your notifications are working."}' | "$HOOK_FILE" || true
 
+echo ""
+if [[ "$PLATFORM" == "macOS" ]]; then
+    warn "If you see a notification permission dialog, please click 'Allow'."
+    warn "If not, go to System Settings → Notifications and enable notifications"
+    warn "for 'terminal-notifier' (or 'Terminal' / 'Script Editor')."
+elif [[ "$PLATFORM" == "Linux" ]]; then
+    info "You should see a desktop notification. If not, ensure libnotify is installed."
+fi
+echo ""
+
+# Additional test with --test flag
+if [[ "${1:-}" == "--test" ]]; then
     sleep 2
-    info "Testing Notification hook notification..."
+    info "Testing Notification hook..."
     echo '{"hook_event_name":"Notification","message":"Claude is waiting for your input"}' | "$HOOK_FILE" || true
 fi

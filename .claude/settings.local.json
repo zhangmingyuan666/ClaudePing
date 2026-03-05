@@ -1,9 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Bash(/Users/mingyuanzhang/.claude/hooks/notify-claude.sh)",
-      "WebSearch",
-      "WebFetch(domain:docs.anthropic.com)"
-    ]
-  }
-}
